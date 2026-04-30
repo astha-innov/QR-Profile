@@ -14,7 +14,7 @@ const members = [
   },
   {
     memberId: "MEM002",
-    fullName: "Abhisekh Dhal",
+    fullName: "Abhishek Dhal",
     role: "Founder",
     domain: "",
     email: "abhishekdhalofficial@gmail.com",

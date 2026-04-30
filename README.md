@@ -1,17 +1,20 @@
-# QR Member Profile App
+# QR Profile Members
 
-A simple member profile web app built for personalized QR codes on ID cards.
+A QR-based member profile system built as a college project for KIIT Nexus.
 
-Each member gets a unique QR code. When the QR is scanned, it opens that member's profile page and shows their details along with a verification blue tick for active members.
+The project links personalized QR codes to individual hosted member profiles. Each QR code opens the corresponding member’s page, where their identity, role, domain, contact details, social links, and verification state are displayed.
 
-## Current Features
+## Project Overview
 
-- Direct member profile route at `/member/:memberId`
-- Active/inactive member status
-- Verified active member blue tick
-- QR generation script for member profile links
-- Local development server
-- Vercel-ready routing and API structure
+This system was designed for ID-card use cases where each member receives a unique QR code. When scanned, the QR opens only that member’s profile rather than a general directory.
+
+## Core Functionality
+
+- Generates unique QR codes for each member
+- Opens the correct hosted profile route for each QR
+- Displays member-specific photo and profile information
+- Shows a verified active-member indicator
+- Supports GitHub, LinkedIn, and Instagram links
 
 ## Project Structure
 
@@ -20,63 +23,48 @@ api/
   members/
 data/
 public/
+  photos/
 qr-codes/
 scripts/
 server.js
 vercel.json
 ```
 
-## Run Locally
+## Main Parts
 
-Install dependencies:
+- [data/members.js](/C:/QR_Project/data/members.js)
+  Holds the member records used throughout the project.
 
-```bash
-npm install
-```
+- [public/photos](/C:/QR_Project/public/photos)
+  Stores the member images displayed on profile pages.
 
-Start the local server:
+- [public/member.js](/C:/QR_Project/public/member.js)
+  Renders the member profile dynamically in the browser.
 
-```bash
-node server.js
-```
+- [public/styles.css](/C:/QR_Project/public/styles.css)
+  Contains the visual styling for the Nexus-inspired profile design.
 
-Open:
+- [scripts/generate-qr.js](/C:/QR_Project/scripts/generate-qr.js)
+  Generates QR image files for member profile URLs.
 
-```text
-http://localhost:3000
-```
+## Member Data Model
 
-## Generate a QR Code
+Each member profile can include:
 
-Generate a QR for the first member:
+- `memberId`
+- `fullName`
+- `role`
+- `domain`
+- `email`
+- `status`
+- `isVerified`
+- `imageUrl`
+- `github`
+- `linkedin`
+- `instagram`
 
-```bash
-node scripts/generate-qr.js MEM001 http://localhost:3000
-```
+The interface only shows fields that contain values, so incomplete records remain usable.
 
-For a deployed Vercel site:
-
-```bash
-node scripts/generate-qr.js MEM001 https://your-project.vercel.app
-```
-
-The QR image is saved in the `qr-codes/` folder.
-
-## Deployment
-
-This project is structured so it can be deployed on Vercel.
-
-- Static files are served from `public/`
-- Member data is returned through `api/`
-- `vercel.json` rewrites `/member/:memberId` to the member profile page
-
-## Next Improvements
-
-- Add an admin panel for member management
-- Store members in a database
-- Use non-guessable profile tokens instead of simple member IDs
-- Upload member photos
-- Add downloadable ID card layouts
 
 ## License
 

@@ -41,16 +41,20 @@
       .join("")
       .slice(0, 2)
       .toUpperCase();
+    const roleDomain = [member.role, member.domain].filter(Boolean).join(" · ");
+    const profileMedia = member.imageUrl
+      ? `<img class="avatar-photo" src="${escapeAttribute(member.imageUrl)}" alt="${escapeAttribute(member.fullName)}" />`
+      : `<div class="avatar">${initials}</div>`;
 
     document.title = `${member.fullName} Profile`;
     root.innerHTML = `
       <article class="profile-card">
         <div class="member-card-label">Verified Member Access</div>
         <div class="profile-top">
-          <div class="avatar">${initials}</div>
+          ${profileMedia}
           <div class="profile-heading">
             <h1>${escapeHtml(member.fullName)}</h1>
-            <p class="subline">${escapeHtml(member.role)} · ${escapeHtml(member.domain)}</p>
+            ${roleDomain ? `<p class="subline">${escapeHtml(roleDomain)}</p>` : ""}
           </div>
         </div>
         <div class="profile-stack">

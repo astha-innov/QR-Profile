@@ -23,13 +23,9 @@
   }
 
   function renderProfile(member) {
-    const isActive = member.status === "active";
-    const showTick = isActive && member.isVerified;
+    const showTick = member.status === "active" && member.isVerified;
     const detailRows = [
-      renderDetailRow("Member ID", member.memberId),
-      renderDetailRow("Community", member.community),
-      renderDetailRow("Email", member.email),
-      renderDetailRow("Joined", member.joinDate)
+      renderDetailRow("Email", member.email)
     ]
       .filter(Boolean)
       .join("");
@@ -43,7 +39,7 @@
 
     document.title = `${member.fullName} Profile`;
     root.innerHTML = `
-      <aside class="profile-card">
+      <article class="profile-card profile-card-compact">
         <div class="avatar">${initials}</div>
         <h1>${escapeHtml(member.fullName)}</h1>
         <p class="subline">${escapeHtml(member.role)} • ${escapeHtml(member.domain)}</p>
@@ -53,25 +49,10 @@
               ? '<div class="tick-badge"><span class="tick-icon">✓</span> Verified active member</div>'
               : ""
           }
-          <div class="status-badge ${isActive ? "status-active" : "status-inactive"}">
-            ${isActive ? "Currently active" : "Currently inactive"}
-          </div>
-          <div class="detail-list">
-            ${detailRows}
-          </div>
+          ${detailRows ? `<div class="detail-list">${detailRows}</div>` : ""}
           ${socialLinks}
         </div>
-      </aside>
-      <section class="detail-card">
-        <h2>Member Profile</h2>
-        <p class="detail-copy">${escapeHtml(member.bio || "Verified community member profile accessible through the personalized QR code.")}</p>
-        <div class="detail-list">
-          <div class="detail-row"><span>Verification</span><strong>${showTick ? "Blue tick visible" : "Blue tick hidden"}</strong></div>
-          <div class="detail-row"><span>Status rule</span><strong>Tick shows only for active verified members</strong></div>
-          <div class="detail-row"><span>Profile route</span><strong>/member/${escapeHtml(member.memberId)}</strong></div>
-          <div class="detail-row"><span>Hosted access</span><strong>Open this profile only through its QR code</strong></div>
-        </div>
-      </section>
+      </article>
     `;
   }
 
@@ -118,6 +99,19 @@
             </svg>
           </span>
           <span>LinkedIn</span>
+        </a>
+      `);
+    }
+
+    if (member.instagram) {
+      links.push(`
+        <a class="social-link" href="${escapeAttribute(member.instagram)}" target="_blank" rel="noreferrer">
+          <span class="social-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img" focusable="false">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm8.95 1.35a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 6.85A5.15 5.15 0 1 1 6.85 12 5.16 5.16 0 0 1 12 6.85Zm0 1.8A3.35 3.35 0 1 0 15.35 12 3.35 3.35 0 0 0 12 8.65Z"></path>
+            </svg>
+          </span>
+          <span>Instagram</span>
         </a>
       `);
     }

@@ -100,10 +100,7 @@ a {
 }
 
 .profile-layout {
-  display: grid;
-  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
-  gap: 24px;
-  width: min(1080px, 100%);
+  width: min(560px, 100%);
 }
 
 .profile-card,
@@ -129,6 +126,10 @@ a {
   font-size: 2rem;
 }
 
+.profile-card-compact {
+  width: 100%;
+}
+
 .subline {
   margin: 0;
   color: var(--muted);
@@ -142,10 +143,9 @@ a {
 }
 
 .profile-stack {
-  margin-top: 22px;
+  margin-top: 18px;
 }
 
-.status-badge,
 .tick-badge {
   display: inline-flex;
   align-items: center;
@@ -154,16 +154,6 @@ a {
   padding: 8px 12px;
   border-radius: 999px;
   font-weight: 700;
-}
-
-.status-active {
-  background: var(--success-soft);
-  color: var(--success);
-}
-
-.status-inactive {
-  background: var(--danger-soft);
-  color: var(--danger);
 }
 
 .tick-badge {
@@ -182,7 +172,6 @@ a {
   font-size: 0.8rem;
 }
 
-.detail-card h2,
 .not-found-card h1 {
   margin-top: 0;
 }
@@ -200,7 +189,7 @@ a {
 }
 
 .social-card {
-  padding-top: 4px;
+  padding-top: 2px;
 }
 
 .social-card h3 {
@@ -218,7 +207,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: #f9fbff;
@@ -263,10 +252,6 @@ a {
 }
 
 @media (max-width: 840px) {
-  .profile-layout {
-    grid-template-columns: 1fr;
-  }
-
   .landing-card,
   .profile-card,
   .detail-card,

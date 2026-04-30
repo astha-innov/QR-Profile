@@ -328,12 +328,21 @@ a {
 .subline {
   margin: 0;
   color: #d1d4db;
-  font-family: "Consolas", monospace;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  line-height: 1.7;
-  text-transform: uppercase;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.subline + .subline {
+  margin-top: 4px;
+}
+
+.subline-role {
+  color: #f0eee8;
+}
+
+.subline-domain {
+  color: #c69f33;
 }
 
 .profile-stack {

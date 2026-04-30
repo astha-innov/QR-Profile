@@ -41,7 +41,12 @@
       .join("")
       .slice(0, 2)
       .toUpperCase();
-    const roleDomain = [member.role, member.domain].filter(Boolean).join(" · ");
+    const roleMarkup = member.role
+      ? `<p class="subline subline-role">${escapeHtml(member.role)}</p>`
+      : "";
+    const domainMarkup = member.domain
+      ? `<p class="subline subline-domain">${escapeHtml(member.domain)}</p>`
+      : "";
     const profileMedia = member.imageUrl
       ? `<img class="avatar-photo" src="${escapeAttribute(member.imageUrl)}" alt="${escapeAttribute(member.fullName)}" />`
       : `<div class="avatar">${initials}</div>`;
@@ -54,7 +59,8 @@
           ${profileMedia}
           <div class="profile-heading">
             <h1>${escapeHtml(member.fullName)}</h1>
-            ${roleDomain ? `<p class="subline">${escapeHtml(roleDomain)}</p>` : ""}
+            ${roleMarkup}
+            ${domainMarkup}
           </div>
         </div>
         <div class="profile-stack">

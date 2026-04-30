@@ -6,17 +6,50 @@
     <title>Member Profile</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
-    <main class="shell profile-page">
-      <section id="profile-root" class="profile-layout">
-        <article class="profile-card">
-          <div class="loading">Loading member profile...</div>
-        </article>
-        <section class="detail-card">
-          <div class="loading">Fetching live member details...</div>
+  <body class="member-body">
+    <canvas id="constellation-canvas" class="constellation-canvas" aria-hidden="true"></canvas>
+    <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
+    <div class="page-grid" aria-hidden="true"></div>
+    <div class="page-vignette" aria-hidden="true"></div>
+
+    <main class="member-shell">
+      <header class="member-header">
+        <div class="brand-lockup">
+          <div class="brand-mark">K</div>
+          <div class="brand-copy">
+            <span class="brand-kicker">KIIT</span>
+            <span class="brand-name">NEXUS</span>
+          </div>
+        </div>
+        <nav class="header-pill" aria-label="Profile Navigation">
+          <span>Member</span>
+          <span>Verified</span>
+          <span>Profile</span>
+        </nav>
+      </header>
+
+      <section class="member-stage">
+        <div class="member-copy">
+          <p class="member-kicker">KIIT NEXUS MEMBER DIRECTORY</p>
+          <h1 class="member-title">
+            WHERE
+            <span>IDENTITY</span>
+            MEETS IMPACT
+          </h1>
+          <p class="member-lead">
+            Personalized member access designed for quick verification, clean contact
+            discovery, and a profile experience aligned with the Nexus visual language.
+          </p>
+        </div>
+
+        <section id="profile-root" class="profile-layout">
+          <article class="profile-card">
+            <div class="loading">Loading member profile...</div>
+          </article>
         </section>
       </section>
     </main>
+
     <script src="/member.js"></script>
   </body>
 </html>

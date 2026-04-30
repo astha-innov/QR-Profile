@@ -4,12 +4,12 @@ const members = [
     fullName: "Astha Kashyap",
     role: "Member",
     domain: "App Dev",
-    email: "25155183@kiit.ac.in",
+    email: "astha.04122005@gmail.com",
     status: "active",
     isVerified: true,
     github: "https://github.com/astha-innov",
     linkedin: "https://www.linkedin.com/in/astha-kashyap-ab8b51272/",
-    instagram: "https://instagram.com/your-instagram-handle"
+    instagram: "https://www.instagram.com/astha0407"
   },
   {
     memberId: "MEM002",

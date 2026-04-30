@@ -1,34 +1,39 @@
-(async function loadMemberProfile() {
+(function bootstrapMemberPage() {
   const root = document.getElementById("profile-root");
+  const canvas = document.getElementById("constellation-canvas");
+  const glow = document.getElementById("cursor-glow");
   const pathParts = window.location.pathname.split("/").filter(Boolean);
   const memberId = pathParts[pathParts.length - 1];
+
+  setupCursorGlow(glow);
+  setupConstellation(canvas);
 
   if (!memberId) {
     renderNotFound("This QR code is missing a member reference.");
     return;
   }
 
-  try {
-    const response = await fetch(`/api/members/${encodeURIComponent(memberId)}`);
+  loadMember(memberId);
 
-    if (!response.ok) {
-      renderNotFound("The requested member profile could not be found.");
-      return;
+  async function loadMember(id) {
+    try {
+      const response = await fetch(`/api/members/${encodeURIComponent(id)}`);
+
+      if (!response.ok) {
+        renderNotFound("The requested member profile could not be found.");
+        return;
+      }
+
+      const member = await response.json();
+      renderProfile(member);
+    } catch (error) {
+      renderNotFound("The profile could not be loaded right now. Please try again.");
     }
-
-    const member = await response.json();
-    renderProfile(member);
-  } catch (error) {
-    renderNotFound("The profile could not be loaded right now. Please try again.");
   }
 
   function renderProfile(member) {
     const showTick = member.status === "active" && member.isVerified;
-    const detailRows = [
-      renderDetailRow("Email", member.email)
-    ]
-      .filter(Boolean)
-      .join("");
+    const detailRows = [renderDetailRow("Email", member.email)].filter(Boolean).join("");
     const socialLinks = renderSocialLinks(member);
     const initials = member.fullName
       .split(" ")
@@ -39,14 +44,19 @@
 
     document.title = `${member.fullName} Profile`;
     root.innerHTML = `
-      <article class="profile-card profile-card-compact">
-        <div class="avatar">${initials}</div>
-        <h1>${escapeHtml(member.fullName)}</h1>
-        <p class="subline">${escapeHtml(member.role)} • ${escapeHtml(member.domain)}</p>
+      <article class="profile-card">
+        <div class="member-card-label">Verified Member Access</div>
+        <div class="profile-top">
+          <div class="avatar">${initials}</div>
+          <div class="profile-heading">
+            <h1>${escapeHtml(member.fullName)}</h1>
+            <p class="subline">${escapeHtml(member.role)} · ${escapeHtml(member.domain)}</p>
+          </div>
+        </div>
         <div class="profile-stack">
           ${
             showTick
-              ? '<div class="tick-badge"><span class="tick-icon">✓</span> Verified active member</div>'
+              ? '<div class="tick-badge"><span class="tick-icon">✓</span> Active Nexus Member</div>'
               : ""
           }
           ${detailRows ? `<div class="detail-list">${detailRows}</div>` : ""}
@@ -58,8 +68,9 @@
 
   function renderNotFound(message) {
     document.title = "Member Not Found";
-    root.outerHTML = `
+    root.innerHTML = `
       <section class="not-found-card">
+        <span class="eyebrow">Profile Lookup</span>
         <h1>Member not found</h1>
         <p class="not-found-copy">${escapeHtml(message)}</p>
       </section>
@@ -122,10 +133,137 @@
 
     return `
       <section class="social-card">
-        <h3>Connect</h3>
+        <div class="social-label">Connect</div>
         <div class="social-links">${links.join("")}</div>
       </section>
     `;
+  }
+
+  function setupCursorGlow(element) {
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    let rafId = 0;
+    const position = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
+
+    window.addEventListener("pointermove", (event) => {
+      position.x = event.clientX;
+      position.y = event.clientY;
+      element.style.opacity = "1";
+
+      if (rafId) {
+        return;
+      }
+
+      rafId = window.requestAnimationFrame(() => {
+        element.style.transform = `translate3d(${position.x}px, ${position.y}px, 0)`;
+        rafId = 0;
+      });
+    });
+
+    window.addEventListener("pointerleave", () => {
+      element.style.opacity = "0";
+    });
+  }
+
+  function setupConstellation(canvasElement) {
+    if (!canvasElement) {
+      return;
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const context = canvasElement.getContext("2d");
+    const stars = [];
+    let width = 0;
+    let height = 0;
+    let animationId = 0;
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvasElement.width = Math.floor(width * ratio);
+      canvasElement.height = Math.floor(height * ratio);
+      canvasElement.style.width = `${width}px`;
+      canvasElement.style.height = `${height}px`;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      buildStars();
+    }
+
+    function buildStars() {
+      stars.length = 0;
+      const count = Math.max(48, Math.floor((width * height) / 18000));
+
+      for (let index = 0; index < count; index += 1) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.16,
+          radius: Math.random() * 1.7 + 0.4
+        });
+      }
+    }
+
+    function draw() {
+      context.clearRect(0, 0, width, height);
+
+      for (const star of stars) {
+        if (!reducedMotion) {
+          star.x += star.vx;
+          star.y += star.vy;
+
+          if (star.x < 0 || star.x > width) {
+            star.vx *= -1;
+          }
+
+          if (star.y < 0 || star.y > height) {
+            star.vy *= -1;
+          }
+        }
+
+        context.beginPath();
+        context.fillStyle = "rgba(255, 248, 229, 0.76)";
+        context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      for (let first = 0; first < stars.length; first += 1) {
+        const starA = stars[first];
+
+        for (let second = first + 1; second < stars.length; second += 1) {
+          const starB = stars[second];
+          const dx = starA.x - starB.x;
+          const dy = starA.y - starB.y;
+          const distance = Math.hypot(dx, dy);
+
+          if (distance > 128) {
+            continue;
+          }
+
+          const opacity = 1 - distance / 128;
+          context.beginPath();
+          context.strokeStyle = `rgba(255, 210, 70, ${opacity * 0.1})`;
+          context.lineWidth = 1;
+          context.moveTo(starA.x, starA.y);
+          context.lineTo(starB.x, starB.y);
+          context.stroke();
+        }
+      }
+
+      animationId = window.requestAnimationFrame(draw);
+    }
+
+    resize();
+    draw();
+    window.addEventListener("resize", resize);
+
+    window.addEventListener("beforeunload", () => {
+      if (animationId) {
+        window.cancelAnimationFrame(animationId);
+      }
+    });
   }
 
   function escapeHtml(value) {

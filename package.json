@@ -1,0 +1,14 @@
+{
+  "name": "qr-member-profile-app",
+  "version": "1.0.0",
+  "description": "Local member profile web app for QR-linked ID cards",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "generate:qr": "node scripts/generate-qr.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}
